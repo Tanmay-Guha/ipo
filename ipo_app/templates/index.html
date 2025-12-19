@@ -1,0 +1,2656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Track Indian IPOs with TathyaUniverse - real-time updates, secure data, and smart analysis for investors.">
+  <title>TathyaUniverse</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    /* Merged & Consolidated CSS Styles */
+    :root {
+      --primary: #0077b6;
+      --secondary: #023e8a;
+      --accent: #48cae4;
+      --highlight: #90e0ef;
+      --light: #f8f9fa;
+      --dark: #121212;
+      --card-dark: #1e1e1e;
+      --text-light: #ffffff;
+      --text-dark: #1a1a1a;
+      --shadow-color: rgba(0,0,0,0.25);
+      --primary-color: #2c3e50;
+      --secondary-color: #3498db;
+      --accent-color: #e74c3c;
+      --success-color: #27ae60;
+      --warning-color: #f39c12;
+      --light-color: #ecf0f1;
+      --dark-color: #2c3e50;
+      --font-primary: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Reset & base */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-primary);
+      background: var(--light);
+      color: var(--text-dark);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* ===== LOGIN PAGE (full-screen overlay from Mim.html) ===== */
+    #login-page {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      z-index: 9999;
+      padding: 2rem;
+    }
+
+    #login-box {
+      width: 360px;
+      max-width: calc(100% - 40px);
+      background: rgba(255,255,255,0.95);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+      text-align: center;
+    }
+
+    #login-box h2 {
+      margin: 0 0 8px 0;
+      color: var(--secondary);
+      font-size: 1.35rem;
+    }
+
+    .login-sub {
+      margin-bottom: 18px;
+      color: #444;
+      font-size: 0.95rem;
+    }
+
+    .form-row {
+      margin: 10px 0;
+    }
+
+    .form-row input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #d9d9d9;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 10px;
+      background: var(--secondary);
+      color: white;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .login-btn:hover { opacity: 0.95; transform: translateY(-1px); }
+    .small-muted { font-size: 0.9rem; color: #666; margin-top: 8px; }
+
+    /* ===== Header (homepage) ===== */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--text-light);
+      box-shadow: 0 2px 10px var(--shadow-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header h1 { margin: 0; font-size: 1.8rem; letter-spacing: 1px; }
+    header nav { display: flex; gap: 1.5rem; align-items: center; }
+    header nav a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    header nav a:hover { color: var(--highlight); }
+
+    .header-buttons { display: flex; gap: 0.8rem; align-items: center; }
+    .welcome-text { color: var(--highlight); margin-right: 0.5rem; font-weight:600; font-size: 1rem; }
+    .theme-toggle, .lang-toggle, .logout-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-light);
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .theme-toggle:hover, .lang-toggle:hover, .logout-btn:hover { transform: scale(1.1); color: var(--highlight); }
+
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 5rem 2rem;
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      color: var(--text-light);
+      box-shadow: 0 4px 12px var(--shadow-color);
+      background-attachment: fixed;
+      background-position: center bottom;
+      animation: hero-load 1s ease-out;
+    }
+    .hero h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+    .hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto; }
+    @keyframes hero-load {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* SECTION HEADER */
+    .section-header { text-align: center; padding: 3rem 1rem 1rem; }
+    .section-header h2 { font-size: 2.2rem; color: var(--secondary); margin-bottom: 0.5rem; }
+    .section-header p { color: #555; font-size: 1.1rem; max-width: 800px; margin: 0 auto; }
+
+    /* IPO LIST */
+    .ipo-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .ipo-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1), 0 8px 16px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .ipo-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    }
+    .ipo-card h3 { margin-top: 0; color: var(--secondary); }
+    .ipo-card p { margin: 0.7rem 0; font-size: 0.95rem;}
+    .ipo-card a {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.5rem 1rem;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: background 0.3s ease;
+      font-weight: 600;
+    }
+    .ipo-card a:hover { background: var(--secondary); }
+    /* Status Badge Styling */
+    .ipo-card span.status {
+        padding: 0.2rem 0.5rem; 
+        border-radius: 4px; 
+        font-size: 0.8rem; 
+        color: white;
+        font-weight: 600;
+        display: inline-block;
+    }
+    .status-upcoming { background: #f39c12 !important; }
+    .status-live { background: #27ae60 !important; }
+    .status-closed { background: #7f8c8d !important; }
+
+
+    /* FEATURES */
+    .features {
+      background: var(--light);
+      padding: 2.5rem;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .feature {
+      flex: 1 1 260px;
+      background: linear-gradient(135deg, #ffffff, #f0faff);
+      padding: 1.8rem;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      perspective: 1000px; 
+      transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .feature:hover {
+      transform: translateY(-8px) rotateY(2deg) scale(1.03); 
+      background: linear-gradient(135deg, var(--highlight), #ffffff);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    .feature i { color: var(--primary); margin-bottom: 0.8rem; font-size: 2.5rem; }
+    .feature h3 { margin: 0.5rem 0; color: var(--secondary); }
+    
+    /* LEARNING MODAL STYLES (from indexcollege.html) */
+    .learning-portal-modal {
+        display: none; 
+        position: fixed;
+        z-index: 1000; 
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow-y: auto;
+        background-color: rgba(0, 0, 0, 0.7); 
+        animation: fadeIn 0.3s;
+    }
+    .modal-content {
+        background-color: var(--light);
+        margin: 5% auto; 
+        padding: 2rem;
+        border-radius: 15px;
+        width: 90%; 
+        max-width: 1300px;
+        box-shadow: 0 5px 15px var(--shadow-color);
+        animation: slideIn 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        min-height: 80vh;
+    }
+    .close-btn {
+        color: var(--text-dark);
+        float: right;
+        font-size: 30px;
+        font-weight: bold;
+        transition: color 0.2s;
+    }
+    .close-btn:hover,
+    .close-btn:focus {
+        color: var(--primary);
+        text-decoration: none;
+        cursor: pointer;
+    }
+    .portal-container {
+        display: flex;
+        gap: 2rem;
+        padding-top: 1rem;
+    }
+    .learning-content { flex: 3; }
+    .learning-content h2 {
+        color: var(--secondary);
+        border-bottom: 3px solid var(--accent);
+        padding-bottom: 0.5rem;
+        margin-top: 0;
+    }
+    .module-card {
+        background: white;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        border-left: 5px solid var(--primary);
+        transition: transform 0.3s ease;
+    }
+    .module-card:hover { transform: translateY(-5px); }
+    .module-card h3 { margin-top: 0; color: var(--primary); }
+    .case-study-badge {
+        display: inline-block;
+        background: #e74c3c;
+        color: white;
+        padding: 0.3rem 0.7rem;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+    .market-sidebar {
+        flex: 1;
+        padding: 1.5rem;
+        background: var(--highlight);
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        position: sticky;
+        top: 2rem; 
+        height: fit-content;
+    }
+    .market-sidebar h3 {
+        color: var(--secondary);
+        margin-top: 0;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid #ddd;
+    }
+    .trend-item {
+        padding: 0.7rem 0;
+        border-bottom: 1px dashed #eee;
+    }
+    .trend-item:last-child { border-bottom: none; }
+    .trend-item span { font-weight: 600; display: block; }
+    .trend-value.up { color: #27ae60; }
+    .trend-value.down { color: #e74c3c; }
+
+    /* Keyframes */
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideIn { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+
+    /* MARKET ANALYSIS (Original Section) */
+    .market-analysis { padding: 2.5rem; max-width: 1000px; margin: 0 auto; }
+    .tabs { text-align: center; margin-bottom: 1.5rem; }
+    .tab-btn {
+      background: var(--accent);
+      border: none;
+      padding: 0.7rem 1.4rem;
+      margin: 0.3rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-light);
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+    .tab-btn.active { background: var(--secondary); }
+    .tab-btn:hover { transform: translateY(-2px); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn 0.5s ease-in; }
+    .analysis-card {
+      background: white;
+      padding: 1.5rem;
+      margin: 1rem 0;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    .analysis-card:hover { transform: translateY(-4px); }
+    .analysis-card h4 { margin-top: 0; color: var(--secondary); }
+
+    /* FOOTER */
+    footer {
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      color: var(--text-light);
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* DARK MODE */
+    .dark-mode {
+      background: var(--dark);
+      color: var(--text-light);
+      --shadow-color: rgba(0,0,0,0.5);
+    }
+    .dark-mode header { background: linear-gradient(135deg, #111, var(--secondary)); }
+    .dark-mode .ipo-card,
+    .dark-mode .feature,
+    .dark-mode .analysis-card {
+      background: var(--card-dark);
+      color: var(--text-light);
+      box-shadow: 0 4px 12px var(--shadow-color);
+    }
+    .dark-mode .feature { background: linear-gradient(135deg, #2a2a2a, #333); }
+    .dark-mode .feature:hover { background: linear-gradient(135deg, #333, #444); }
+    .dark-mode .section-header h2 { color: var(--highlight); }
+    .dark-mode .section-header p { color: #ccc; }
+    .dark-mode .tab-btn { background: var(--primary); }
+    .dark-mode .tab-btn.active { background: var(--highlight); color: var(--dark); }
+    
+    /* DARK MODE for Learning Modal */
+    .dark-mode .modal-content {
+        background-color: var(--dark);
+        color: var(--text-light);
+    }
+    .dark-mode .close-btn { color: var(--text-light); }
+    .dark-mode .learning-content h2 { color: var(--highlight); border-color: var(--primary); }
+    .dark-mode .module-card {
+        background: var(--card-dark);
+        color: var(--text-light);
+        box-shadow: 0 4px 12px var(--shadow-color);
+        border-left-color: var(--accent);
+    }
+    .dark-mode .module-card h3 { color: var(--accent); }
+    .dark-mode .market-sidebar {
+        background: var(--secondary);
+        box-shadow: 0 4px 10px var(--shadow-color);
+    }
+    .dark-mode .market-sidebar h3 { color: var(--highlight); border-bottom-color: #333; }
+    .dark-mode .trend-item { border-bottom-color: #333; }
+
+    /* IPO Learning Platform Styles */
+    .learning-platform {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #f9f9f9;
+        z-index: 1000;
+        overflow-y: auto;
+    }
+    
+    .learning-platform-header {
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        padding: 1rem;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .header-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .logo {
+        font-size: 1.5rem;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .logo i {
+        font-size: 1.8rem;
+    }
+    
+    .language-toggle {
+        background: rgba(255,255,255,0.2);
+        border: none;
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    
+    .language-toggle:hover {
+        background: rgba(255,255,255,0.3);
+    }
+    
+    .learning-platform-close {
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+        position: absolute;
+        right: 1rem;
+        top: 1rem;
+    }
+
+    .learning-platform-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1rem 2rem;
+    }
+    
+    .learning-platform-nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 10px;
+        padding: 1rem 0;
+        margin-bottom: 1rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    .learning-platform-nav button {
+        background: white;
+        border: 1px solid #ddd;
+        padding: 0.7rem 1.5rem;
+        border-radius: 30px;
+        cursor: pointer;
+        font-weight: 500;
+        white-space: nowrap;
+        transition: all 0.3s;
+    }
+    
+    .learning-platform-nav button:hover {
+        background: #f0f0f0;
+    }
+    
+    .learning-platform-nav button.active {
+        background: var(--secondary-color);
+        color: white;
+        border-color: var(--secondary-color);
+    }
+    
+    .learning-platform-hero {
+        text-align: center;
+        padding: 2rem 0;
+        margin-bottom: 2rem;
+        background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9));
+        background-size: cover;
+        background-position: center;
+        border-radius: 10px;
+    }
+    
+    .learning-platform-hero h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: var(--primary-color);
+    }
+    
+    .learning-platform-hero p {
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto 1.5rem;
+        color: #555;
+    }
+    
+    .learning-platform-module {
+        display: none;
+        animation: fadeIn 0.5s ease-in;
+    }
+    
+    .learning-platform-module.active {
+        display: block;
+    }
+    
+    .content-section {
+        background: white;
+        border-radius: 8px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+    }
+    
+    .content-section h2 {
+        color: var(--primary-color);
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--light-color);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .content-section h2 i {
+        color: var(--secondary-color);
+    }
+    
+    .content-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+    }
+    
+    .card {
+        background: var(--light-color);
+        border-radius: 8px;
+        padding: 1.5rem;
+        transition: transform 0.3s, box-shadow 0.3s;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .card h3 {
+        color: var(--secondary-color);
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .card-image {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 6px;
+        margin-bottom: 1rem;
+    }
+    
+    .process-steps {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        margin-top: 1.5rem;
+    }
+    
+    .step {
+        flex: 0 0 calc(33.333% - 1rem);
+        background: white;
+        border-left: 4px solid var(--secondary-color);
+        padding: 1rem;
+        margin-bottom: 1rem;
+        border-radius: 4px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    
+    .step-number {
+        display: inline-block;
+        background: var(--secondary-color);
+        color: white;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 30px;
+        margin-right: 0.5rem;
+        font-weight: bold;
+    }
+    
+    .video-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+    }
+    
+    .video-card {
+        background: var(--light-color);
+        border-radius: 8px;
+        overflow: hidden;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .video-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .video-thumbnail {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+    }
+    
+    .video-info {
+        padding: 1rem;
+    }
+    
+    .video-info h3 {
+        margin-bottom: 0.5rem;
+        color: var(--primary-color);
+    }
+    
+    .video-info p {
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+    
+    .watch-btn {
+        display: inline-block;
+        background: var(--accent-color);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background 0.3s;
+    }
+    
+    .watch-btn:hover {
+        background: #c0392b;
+    }
+    
+    .quiz-container {
+        background: var(--light-color);
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin-top: 1.5rem;
+    }
+    
+    .quiz-question {
+        margin-bottom: 1.5rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid #ddd;
+    }
+    
+    .quiz-options {
+        list-style: none;
+        margin-top: 1rem;
+    }
+    
+    .quiz-options li {
+        margin-bottom: 0.5rem;
+        padding: 0.8rem;
+        background: white;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .quiz-options li:hover {
+        background: #e3f2fd;
+    }
+    
+    .quiz-options li.selected {
+        background: #bbdefb;
+        border-left: 3px solid var(--secondary-color);
+    }
+    
+    .quiz-options li.correct {
+        background: #c8e6c9;
+        border-left: 3px solid var(--success-color);
+    }
+    
+    .quiz-options li.incorrect {
+        background: #ffcdd2;
+        border-left: 3px solid var(--accent-color);
+    }
+    
+    .option-marker {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #eee;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        font-weight: bold;
+    }
+    
+    .quiz-buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 1rem;
+    }
+    
+    .quiz-button {
+        background: var(--secondary-color);
+        color: white;
+        border: none;
+        padding: 0.7rem 1.5rem;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.3s;
+    }
+    
+    .quiz-button:hover {
+        background: #2980b9;
+    }
+    
+    .quiz-button.reset {
+        background: var(--warning-color);
+    }
+    
+    .quiz-button.reset:hover {
+        background: #e67e22;
+    }
+    
+    .quiz-result {
+        margin-top: 1rem;
+        padding: 1rem;
+        border-radius: 4px;
+        display: none;
+    }
+    
+    .quiz-result.correct {
+        background: #e8f5e9;
+        color: var(--success-color);
+        border: 1px solid var(--success-color);
+    }
+    
+    .quiz-result.incorrect {
+        background: #ffebee;
+        color: var(--accent-color);
+        border: 1px solid var(--accent-color);
+    }
+    
+    .score-display {
+        text-align: center;
+        padding: 1.5rem;
+        background: white;
+        border-radius: 8px;
+        margin-top: 1.5rem;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        display: none;
+    }
+    
+    .score-display h3 {
+        margin-bottom: 1rem;
+        color: var(--primary-color);
+    }
+    
+    .score-value {
+        font-size: 2rem;
+        font-weight: bold;
+        color: var(--secondary-color);
+        margin: 1rem 0;
+    }
+    
+    .progress-bar {
+        height: 10px;
+        background: #eee;
+        border-radius: 5px;
+        overflow: hidden;
+        margin: 1rem 0;
+    }
+    
+    .progress-fill {
+        height: 100%;
+        background: var(--success-color);
+        width: 0%;
+        transition: width 0.5s ease;
+    }
+    
+    .case-study {
+        margin-bottom: 2rem;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    
+    .case-header {
+        background: var(--primary-color);
+        color: white;
+        padding: 1rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .case-title {
+        font-size: 1.3rem;
+        font-weight: 600;
+    }
+    
+    .case-status {
+        background: var(--warning-color);
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: bold;
+    }
+    
+    .case-content {
+        padding: 1.5rem;
+    }
+    
+    .data-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin: 1.5rem 0;
+    }
+    
+    .data-card {
+        background: white;
+        border-radius: 6px;
+        padding: 1rem;
+        text-align: center;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        border-left: 4px solid var(--secondary-color);
+    }
+    
+    .data-value {
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin: 0.5rem 0;
+    }
+    
+    .data-change.positive {
+        color: var(--success-color);
+    }
+    
+    .data-change.negative {
+        color: var(--accent-color);
+    }
+    
+    .chart-container {
+        height: 300px;
+        margin: 1.5rem 0;
+        position: relative;
+    }
+    
+    .assignment-box {
+        background: #e8f4fd;
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+        border-left: 4px solid var(--secondary-color);
+    }
+    
+    .assignment-box h4 {
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .tool-box {
+        background: #f9f9f9;
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+        border: 1px solid #e0e0e0;
+    }
+    
+    .tool-box h4 {
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .market-data {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin: 1.5rem 0;
+    }
+    
+    .market-card {
+        background: white;
+        border-radius: 8px;
+        padding: 1.5rem;
+        text-align: center;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    .market-card h3 {
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+        font-size: 1rem;
+    }
+    
+    .market-value {
+        font-size: 1.8rem;
+        font-weight: bold;
+        margin: 0.5rem 0;
+    }
+    
+    .sector-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+    
+    .sector-tag {
+        background: var(--light-color);
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+    }
+    
+    .sector-tag.positive {
+        border-left: 3px solid var(--success-color);
+    }
+    
+    .sector-tag.negative {
+        border-left: 3px solid var(--accent-color);
+    }
+    
+    .interactive-controls {
+        display: flex;
+        gap: 1rem;
+        margin: 1rem 0;
+        flex-wrap: wrap;
+    }
+    
+    .control-btn {
+        background: var(--secondary-color);
+        color: white;
+        border: none;
+        padding: 0.7rem 1.5rem;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: background 0.3s;
+    }
+    
+    .control-btn:hover {
+        background: #2980b9;
+    }
+    
+    .control-btn.active {
+        background: var(--primary-color);
+    }
+    
+    .prediction-input {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        margin: 1rem 0;
+    }
+    
+    .prediction-input input {
+        padding: 0.7rem;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        width: 150px;
+    }
+    
+    .prediction-result {
+        margin-top: 1rem;
+        padding: 1rem;
+        border-radius: 4px;
+        display: none;
+    }
+    
+    .prediction-result.correct {
+        background: #e8f5e9;
+        color: var(--success-color);
+        border: 1px solid var(--success-color);
+    }
+    
+    .prediction-result.incorrect {
+        background: #ffebee;
+        color: var(--accent-color);
+        border: 1px solid var(--accent-color);
+    }
+    
+    .learning-platform-footer {
+        background: var(--primary-color);
+        color: white;
+        text-align: center;
+        padding: 1.5rem;
+        margin-top: 2rem;
+    }
+    
+    .hindi {
+        display: none;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 992px) {
+        .portal-container {
+            flex-direction: column;
+        }
+        .market-sidebar {
+            position: static;
+        }
+        .modal-content {
+            width: 95%;
+            margin: 2% auto;
+            padding: 1rem;
+        }
+        .process-steps {
+            flex-direction: column;
+        }
+        .step {
+            flex: 0 0 100%;
+        }
+        .learning-platform-nav {
+            padding: 0.5rem 0;
+        }
+        .learning-platform-nav button {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+        .case-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+        .data-grid, .market-data {
+            grid-template-columns: 1fr;
+        }
+    }
+    @media (max-width: 768px) {
+      header { flex-direction: column; gap: 1rem; padding: 1rem; }
+      header nav { flex-wrap: wrap; justify-content: center; }
+      .hero h2 { font-size: 2rem; }
+      .hero p { font-size: 1rem; }
+      .ipo-list { grid-template-columns: 1fr; padding: 1rem; }
+      .features { padding: 1rem; }
+      .learning-platform-hero h1 {
+          font-size: 2rem;
+      }
+      .learning-platform-nav {
+          padding-left: 1rem;
+          padding-right: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="login-page" aria-hidden="false" style="display: none;"> <div id="login-box" role="dialog" aria-label="Login dialog">
+      <h2 data-en="Login to TathyaUniverse" data-hi="तथ्ययूनिवर्स में लॉगिन करें">Login to TathyaUniverse</h2>
+      <div class="login-sub" data-en="Enter your credentials to access IPO insights." data-hi="IPO अंतर्दृष्टि तक पहुँचने के लिए अपनी जानकारी दर्ज करें.">
+        Enter your credentials to access IPO insights.
+      </div>
+
+      <div class="form-row">
+        <input id="login-username" type="text"
+               data-placeholder-en="Username (admin)"
+               data-placeholder-hi="उपयोगकर्ता नाम (admin)"
+               placeholder="Username (admin)" aria-label="username">
+      </div>
+
+      <div class="form-row">
+        <input id="login-password" type="password"
+               data-placeholder-en="Password (12345)"
+               data-placeholder-hi="पासवर्ड (12345)"
+               placeholder="Password (12345)" aria-label="password">
+      </div>
+
+      <button class="login-btn" id="loginBtn" data-en="Login" data-hi="लॉगिन करें">Login</button>
+      <div class="small-muted" style="margin-top:12px;" data-en="Demo credentials: admin / 12345" data-hi="डेमो क्रेडेंशियल: admin / 12345">Demo credentials: admin / 12345</div>
+    </div>
+  </div>
+
+  <div id="main-content" style="display:none;">
+    <header>
+      <h1 data-en="TathyaUniverse" data-hi="तथ्ययूनिवर्स">TathyaUniverse</h1>
+      
+      <nav>
+        <a href="#ipo-section" data-en="IPOs" data-hi="IPO">IPOs</a>
+        <a href="#features" data-en="Features" data-hi="विशेषताएँ">Features</a>
+        <a href="#" id="openLearningPlatform" data-en="Learn" data-hi="सीखें">Learn</a> 
+        <a href="#market-analysis" data-en="Analysis" data-hi="विश्लेषण">Analysis</a>
+        <a href="#contact" data-en="Contact" data-hi="संपर्क">Contact</a>
+      </nav>
+
+      <div class="header-buttons">
+        <span class="welcome-text" id="welcomeText"></span>
+        <button class="logout-btn" id="logoutBtn" title="Logout" aria-label="Logout">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+        <button class="theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="lang-toggle" id="langToggle" title="Toggle language" aria-label="Toggle language">
+          <i class="fa-solid fa-language"></i>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h2 data-en="Discover Indian IPOs with Confidence" data-hi="भारतीय IPO को आत्मविश्वास के साथ खोजें">
+          Discover Indian IPOs with Confidence
+        </h2>
+        <p data-en="Track upcoming, live, and past IPOs with secure, real-time data." 
+          data-hi="सुरक्षित और रीयल-टाइम डेटा के साथ आगामी, लाइव और पिछले IPO ट्रैक करें।">
+          Track upcoming, live, and past IPOs with secure, real-time data.
+        </p>
+        
+        <div class="cta-buttons" style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center;">
+          <a href="/admin/" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.8rem; border-radius: 50px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); background-color: var(--secondary); color: white;">
+            <i class="fas fa-lock"></i> Admin Panel
+          </a>
+          <a href="/api/ipo/" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.8rem; border-radius: 50px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); background-color: white; color: var(--primary); border: 2px solid var(--primary);">
+            <i class="fas fa-code"></i> API Documentation
+          </a>
+        </div>
+      </section>
+      
+      <!-- IPO Section -->
+      <section id="ipo-section" class="ipo-section" style="padding: 2rem; max-width: 1200px; margin: 0 auto;">
+        <h2 style="font-size: 2.2rem; color: var(--secondary); margin-bottom: 0.5rem; text-align: center;">Latest IPOs</h2>
+        {% for ipo in ipos %}
+        <div class="ipo-card" style="background: white; padding: 1.5rem; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1), 0 8px 16px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; margin-bottom: 1.5rem;">
+          <h4 style="margin-top: 0; color: var(--secondary);">{{ ipo.company_name }}</h4>
+          <p><strong>Issue Size:</strong> {{ ipo.issue_size }}</p>
+          <p><strong>Price Band:</strong> {{ ipo.price_band }}</p>
+          <p><strong>Open Date:</strong> {{ ipo.open_date }} | <strong>Close Date:</strong> {{ ipo.close_date }}</p>
+          {% if ipo.prospectus %}
+            <a href="{{ ipo.prospectus.url }}" target="_blank" class="btn btn-primary btn-sm" style="display: inline-block; margin-top: 1rem; padding: 0.5rem 1rem; background: var(--primary); color: white; text-decoration: none; border-radius: 5px; transition: background 0.3s ease; font-weight: 600;">View Prospectus</a>
+          {% endif %}
+        </div>
+        {% empty %}
+        <p style="text-align: center;">No IPOs have been posted yet.</p>
+        {% endfor %}
+      </section>
+
+      <section id="features">
+        <div class="section-header">
+          <h2 data-en="Our Features" data-hi="हमारी विशेषताएँ">Our Features</h2>
+          <p data-en="Why investors choose TathyaUniverse for IPO tracking and analysis" 
+            data-hi="निवेशक IPO ट्रैकिंग और विश्लेषण के लिए तथ्ययूनिवर्स क्यों चुनते हैं">
+            Why investors choose TathyaUniverse for IPO tracking and analysis
+          </p>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <i class="fa-solid fa-database fa-2x"></i>
+            <h3 data-en="Secure Data" data-hi="सुरक्षित डेटा">Secure Data</h3>
+            <p data-en="Reliable IPO information with integrity." 
+              data-hi="ईमानदारी के साथ विश्वसनीय IPO जानकारी।">
+              Reliable IPO information with integrity.
+            </p>
+          </div>
+
+          <div class="feature">
+            <i class="fa-solid fa-chart-line fa-2x"></i>
+            <h3 data-en="Smart Analysis" data-hi="स्मार्ट विश्लेषण">Smart Analysis</h3>
+            <p data-en="Market insights at your fingertips." 
+              data-hi="आपकी उंगलियों पर बाजार की अंतर्दृष्टि।">
+              Market insights at your fingertips.
+            </p>
+          </div>
+
+          <div class="feature">
+            <i class="fa-solid fa-bolt fa-2x"></i>
+            <h3 data-en="Real-Time Updates" data-hi="रीयल-टाइम अपडेट्स">Real-Time Updates</h3>
+            <p data-en="Stay ahead with instant notifications." 
+              data-hi="तुरंत सूचनाओं के साथ आगे रहें।">
+              Stay ahead with instant notifications.
+            </p>
+          </div>
+        </div>
+      </section>
+      
+      <section id="market-analysis" class="market-analysis">
+        <div class="section-header">
+          <h2 data-en="Market Insights" data-hi="बाज़ार अंतर्दृष्टि">Market Insights</h2>
+          <p data-en="Comprehensive analysis of the Indian IPO market." 
+            data-hi="भारतीय IPO बाज़ार का व्यापक विश्लेषण।">
+            Comprehensive analysis of the Indian IPO market.
+          </p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Market tabs">
+          <button class="tab-btn active" data-tab="overview" 
+                  data-en="Overview" data-hi="सारांश">Overview</button>
+
+          <button class="tab-btn" data-tab="performance" 
+                  data-en="Performance" data-hi="प्रदर्शन">Performance</button>
+
+          <button class="tab-btn" data-tab="sectors" 
+                  data-en="Sectors" data-hi="क्षेत्र">Sectors</button>
+        </div>
+
+        <div id="overview" class="tab-content active">
+          <div class="analysis-card">
+            <h4 data-en="Rising Investor Participation" data-hi="निवेशक भागीदारी में वृद्धि">
+              Rising Investor Participation
+            </h4>
+            <p data-en="Retail investor applications in IPOs increased by 40% YoY in 2023." 
+              data-hi="2023 में IPO में खुदरा निवेशक आवेदनों में 40% की वार्षिक वृद्धि हुई।">
+              Retail investor applications in IPOs increased by 40% YoY in 2023.
+            </p>
+          </div>
+          <div class="analysis-card">
+            <h4 data-en="Market Capitalization Growth" data-hi="बाजार पूंजीकरण वृद्धि">
+              Market Capitalization Growth
+            </h4>
+            <p data-en="IPO market cap grew by 28% in the last fiscal year, reaching record levels." 
+              data-hi="IPO बाजार पूंजीकरण पिछले वित्तीय वर्ष में 28% बढ़ा, जो रिकॉर्ड स्तर पर पहुंच गया।">
+              IPO market cap grew by 28% in the last fiscal year, reaching record levels.
+            </p>
+          </div>
+        </div>
+        
+        <div id="performance" class="tab-content">
+          <div class="analysis-card">
+            <h4 data-en="Strong Listing Gains" data-hi="मजबूत लिस्टिंग लाभ">Strong Listing Gains</h4>
+            <p data-en="Average IPOs delivered 18% gains in 2023, with top performers hitting 70% on debut." 
+              data-hi="औसतन IPO ने 2023 में 18% लाभ दिया, शीर्ष प्रदर्शनकर्ताओं ने पहले दिन 70% तक की बढ़त हासिल की।">
+              Average IPOs delivered 18% gains in 2023, with top performers hitting 70% on debut.
+            </p>
+          </div>
+
+          <div class="analysis-card">
+            <h4 data-en="Long-Term Growth" data-hi="दीर्घकालिक वृद्धि">Long-Term Growth</h4>
+            <p data-en="Quality IPOs outperformed NIFTY by 12% in 2 years." 
+              data-hi="गुणवत्ता वाले IPO ने 2 वर्षों में NIFTY को 12% से बेहतर प्रदर्शन किया।">
+              Quality IPOs outperformed NIFTY by 12% in 2 years.
+            </p>
+          </div>
+        </div>
+
+        <div id="sectors" class="tab-content">
+          <div class="analysis-card">
+            <h4 data-en="Tech & Finance Lead" data-hi="टेक और वित्त क्षेत्र अग्रणी">Tech & Finance Lead</h4>
+            <p data-en="Majority of new IPOs came from tech and BFSI, attracting global investors." 
+              data-hi="अधिकांश नए IPO टेक और BFSI क्षेत्र से आए, जिससे वैश्विक निवेशक आकर्षित हुए।">
+              Majority of new IPOs came from tech and BFSI, attracting global investors.
+            </p>
+          </div>
+          <div class="analysis-card">
+            <h4 data-en="Emerging Sectors" data-hi="उभरते क्षेत्र">Emerging Sectors</h4>
+            <p data-en="Renewable energy and healthcare sectors showing increased IPO activity with 35% growth." 
+              data-hi="नवीकरणीय ऊर्जा और स्वास्थ्य सेवा क्षेत्रों में 35% वृद्धि के साथ बढ़ी हुई IPO गतिविधि दिखा रहे हैं।">
+              Renewable energy and healthcare sectors showing increased IPO activity with 35% growth.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer id="contact">
+        <p data-en="&copy; 2025 TathyaUniverse. All rights reserved." 
+          data-hi="&copy; 2025 TathyaUniverse. सर्वाधिकार सुरक्षित।">
+          &copy; 2025 TathyaUniverse. All rights reserved.
+        </p>
+        <p data-en="Contact: info@tathyauniverse.com | +91 9876543210" 
+          data-hi="संपर्क: info@tathyauniverse.com | +91 9876543210">
+          Contact: info@tathyauniverse.com | +91 9876543210
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- IPO Learning Platform -->
+  <div id="learningPlatform" class="learning-platform">
+    <header class="learning-platform-header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span class="english">TathyaUniverse Learning Hub</span>
+                <span class="hindi">तथ्ययूनिवर्स लर्निंग हब</span>
+            </div>
+            <button class="language-toggle" id="languageToggle">
+                <i class="fas fa-language"></i>
+                <span class="english">हिंदी / Hindi</span>
+                <span class="hindi">English / अंग्रेज़ी</span>
+            </button>
+            <button class="learning-platform-close" id="closeLearningPlatform">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </header>
+    
+    <div class="nav-container">
+        <div class="learning-platform-nav">
+            <button class="nav-btn active" data-module="basics">
+                <i class="fas fa-info-circle"></i>
+                <span class="english">IPO Basics</span>
+                <span class="hindi">आईपीओ मूल बातें</span>
+            </button>
+            <button class="nav-btn" data-module="process">
+                <i class="fas fa-sitemap"></i>
+                <span class="english">IPO Process</span>
+                <span class="hindi">आईपीओ प्रक्रिया</span>
+            </button>
+            <button class="nav-btn" data-module="terminology">
+                <i class="fas fa-book"></i>
+                <span class="english">IPO Terminology</span>
+                <span class="hindi">आईपीओ शब्दावली</span>
+            </button>
+            <button class="nav-btn" data-module="investing">
+                <i class="fas fa-hand-holding-usd"></i>
+                <span class="english">IPO Investing</span>
+                <span class="hindi">आईपीओ निवेश</span>
+            </button>
+            <button class="nav-btn" data-module="casestudies">
+                <i class="fas fa-chart-bar"></i>
+                <span class="english">Case Studies</span>
+                <span class="hindi">केस स्टडी</span>
+            </button>
+            <button class="nav-btn" data-module="videos">
+                <i class="fas fa-play-circle"></i>
+                <span class="english">Video Resources</span>
+                <span class="hindi">वीडियो संसाधन</span>
+            </button>
+            <button class="nav-btn" data-module="quiz">
+                <i class="fas fa-question-circle"></i>
+                <span class="english">IPO Quiz</span>
+                <span class="hindi">आईपीओ क्विज</span>
+            </button>
+        </div>
+    </div>
+    
+    <main class="learning-platform-content">
+        <section class="learning-platform-hero">
+            <h1 class="english">Learn About IPOs - A Beginner's Guide</h1>
+            <h1 class="hindi">आईपीओ के बारे में जानें - शुरुआती गाइड</h1>
+            <p class="english">Understand the basics of Initial Public Offerings and how they work in the stock market.</p>
+            <p class="hindi">प्रारंभिक सार्वजनिक निर्गम की मूल बातें समझें और जानें कि वे शेयर बाजार में कैसे काम करते हैं।</p>
+        </section>
+        
+        <section id="basics" class="learning-platform-module active">
+            <div class="content-section">
+                <h2><i class="fas fa-info-circle"></i> <span class="english">What is an IPO?</span><span class="hindi">आईपीओ क्या है?</span></h2>
+                
+                <div class="content-grid">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="IPO Concept" class="card-image">
+                        <h3><i class="fas fa-building"></i> <span class="english">Definition</span><span class="hindi">परिभाषा</span></h3>
+                        <p class="english">An Initial Public Offering (IPO) is the process through which a private company becomes publicly traded by offering its shares to the public for the first time.</p>
+                        <p class="hindi">प्रारंभिक सार्वजनिक निर्गम (आईपीओ) वह प्रक्रिया है जिसके माध्यम से एक निजी कंपनी पहली बार जनता को अपने शेयरों की पेशकश करके सार्वजनिक रूप से कारोबार करने वाली कंपनी बन जाती है।</p>
+                    </div>
+                    
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Company Growth" class="card-image">
+                        <h3><i class="fas fa-chart-line"></i> <span class="english">Why Companies Go Public</span><span class="hindi">कंपनियां सार्वजनिक क्यों होती हैं</span></h3>
+                        <p class="english">Companies launch IPOs to raise capital for expansion, repay debts, allow early investors to exit, or increase their public profile and credibility.</p>
+                        <p class="hindi">कंपनियां विस्तार के लिए पूंजी जुटाने, ऋण चुकाने, प्रारंभिक निवेशकों को निकासी की अनुमति देने, या अपनी सार्वजनिक प्रोफ़ाइल और विश्वसनीयता बढ़ाने के लिए आईपीओ लॉन्च करती हैं।</p>
+                    </div>
+                    
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="IPO Participants" class="card-image">
+                        <h3><i class="fas fa-users"></i> <span class="english">Key Participants</span><span class="hindi">मुख्य भागीदार</span></h3>
+                        <p class="english">The main participants in an IPO are the issuing company, investment banks (underwriters), regulatory bodies like SEBI, and investors.</p>
+                        <p class="hindi">आईपीओ में मुख्य भागीदार जारी करने वाली कंपनी, निवेश बैंक (अंडरराइटर), सेबी जैसे नियामक निकाय और निवेशक होते हैं।</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-section">
+                <h2><i class="fas fa-balance-scale"></i> <span class="english">Advantages & Disadvantages</span><span class="hindi">फायदे और नुकसान</span></h2>
+                
+                <div class="content-grid">
+                    <div class="card">
+                        <h3><i class="fas fa-thumbs-up"></i> <span class="english">Advantages for Companies</span><span class="hindi">कंपनियों के लिए फायदे</span></h3>
+                        <ul class="english">
+                            <li>Access to capital for growth and expansion</li>
+                            <li>Enhanced public profile and credibility</li>
+                            <li>Liquidity for early investors and founders</li>
+                            <li>Ability to use stock for acquisitions</li>
+                        </ul>
+                        <ul class="hindi">
+                            <li>विकास और विस्तार के लिए पूंजी तक पहुंच</li>
+                            <li>बेहतर सार्वजनिक प्रोफ़ाइल और विश्वसनीयता</li>
+                            <li>प्रारंभिक निवेशकों और संस्थापकों के लिए तरलता</li>
+                            <li>अधिग्रहण के लिए स्टॉक का उपयोग करने की क्षमता</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h3><i class="fas fa-thumbs-down"></i> <span class="english">Disadvantages for Companies</span><span class="hindi">कंपनियों के लिए नुकसान</span></h3>
+                        <ul class="english">
+                            <li>Significant costs and regulatory compliance</li>
+                            <li>Pressure for quarterly performance</li>
+                            <li>Loss of some control and flexibility</li>
+                            <li>Disclosure of sensitive information</li>
+                        </ul>
+                        <ul class="hindi">
+                            <li>उच्च लागत और नियामक अनुपालन</li>
+                            <li>त्रैमासिक प्रदर्शन का दबाव</li>
+                            <li>कुछ नियंत्रण और लचीलेपन का नुकसान</li>
+                            <li>संवेदनशील जानकारी का खुलासा</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="process" class="learning-platform-module">
+            <div class="content-section">
+                <h2><i class="fas fa-sitemap"></i> <span class="english">IPO Process Step by Step</span><span class="hindi">आईपीओ प्रक्रिया चरण दर चरण</span></h2>
+                
+                <div class="process-steps">
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <h4 class="english">Company Preparation</h4>
+                        <h4 class="hindi">कंपनी की तैयारी</h4>
+                        <p class="english">The company hires investment banks and prepares financial documents and a prospectus.</p>
+                        <p class="hindi">कंपनी निवेश बैंकों को नियुक्त करती है और वित्तीय दस्तावेज तथा प्रॉस्पेक्टस तैयार करती है।</p>
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <h4 class="english">Regulatory Approval</h4>
+                        <h4 class="hindi">नियामक अनुमोदन</h4>
+                        <p class="english">The company files registration documents with SEBI for approval.</p>
+                        <p class="hindi">कंपनी भारतीय प्रतिभूति और विनिमय बोर्ड (सेबी) के साथ पंजीकरण दस्तावेज दाखिल करती है।</p>
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <h4 class="english">Price Band Setting</h4>
+                        <h4 class="hindi">मूल्य बैंड निर्धारण</h4>
+                        <p class="english">The company and underwriters set a price band within which investors can bid for shares.</p>
+                        <p class="hindi">कंपनी और अंडरराइटर एक मूल्य बैंड निर्धारित करते हैं जिसके भीतर निवेशक शेयरों के लिए बोली लगा सकते हैं।</p>
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">4</span>
+                        <h4 class="english">Marketing (Roadshow)</h4>
+                        <h4 class="hindi">मार्केटिंग (रोडशो)</h4>
+                        <p class="english">The company presents to institutional investors to generate interest in the IPO.</p>
+                        <p class="hindi">कंपनी आईपीओ में रुचि पैदा करने के लिए संस्थागत निवेशकों के सामने प्रस्तुतिकरण करती है।</p>
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">5</span>
+                        <h4 class="english">Subscription Period</h4>
+                        <h4 class="hindi">सदस्यता अवधि</h4>
+                        <p class="english">Investors apply for shares during the IPO subscription window (usually 3-5 days).</p>
+                        <p class="hindi">निवेशक आईपीओ सदस्यता विंडो (आमतौर पर 3-5 दिन) के दौरान शेयरों के लिए आवेदन करते हैं।</p>
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">6</span>
+                        <h4 class="english">Allotment and Listing</h4>
+                        <h4 class="hindi">आवंटन और सूचीबद्धता</h4>
+                        <p class="english">Shares are allotted to investors, and the stock begins trading on stock exchanges.</p>
+                        <p class="hindi">शेयर निवेशकों को आवंटित किए जाते हैं, और स्टॉक स्टॉक एक्सचेंजों पर कारोबार शुरू करता है।</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-section">
+                <h2><i class="fas fa-history"></i> <span class="english">IPO Timeline</span><span class="hindi">आईपीओ समयरेखा</span></h2>
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="IPO Timeline" class="card-image">
+                    <p class="english">The entire IPO process typically takes 3-6 months from initial preparation to listing on stock exchanges. The exact timeline can vary based on company size, regulatory approvals, and market conditions.</p>
+                    <p class="hindi">संपूर्ण आईपीओ प्रक्रिया आमतौर पर प्रारंभिक तैयारी से लेकर स्टॉक एक्सचेंजों पर सूचीबद्ध होने तक 3-6 महीने लेती है। सटीक समयरेखा कंपनी के आकार, नियामक अनुमोदन और बाजार की स्थितियों के आधार पर भिन्न हो सकती है।</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="terminology" class="learning-platform-module">
+            <div class="content-section">
+                <h2><i class="fas fa-book"></i> <span class="english">Key IPO Terminology</span><span class="hindi">मुख्य आईपीओ शब्दावली</span></h2>
+                
+                <div class="content-grid">
+                    <div class="card">
+                        <h3><a href="https://drive.google.com/file/d/1aZN2kHpALDbZRXORlgwbtqwUgl06I4EW/view?usp=sharing"><i class="fas fa-file-alt"></i> <span class="english">Draft Red Herring Prospectus (DRHP)</span><span class="hindi">मसौदा लाल हेरिंग प्रॉस्पेक्टस (DRHP)</span></a></h3>
+                        <p class="english">Preliminary registration document filed with SEBI containing company details (excluding price).</p>
+                        <p class="hindi">सेबी के साथ दायर प्रारंभिक पंजीकरण दस्तावेज जिसमें कंपनी का विवरण (मूल्य को छोड़कर) शामिल होता है।</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3><a href="https://drive.google.com/file/d/1I4Y1XHu7vZKk44CYr9dtOwY8nQarfBQe/view?usp=sharing"><i class="fas fa-tags"></i> <span class="english">Price Band</span><span class="hindi">मूल्य बैंड</span></a></h3>
+                        <p class="english">The range within which investors can bid for IPO shares (e.g., ₹100-₹110 per share).</p>
+                        <p class="hindi">वह सीमा जिसके भीतर निवेशक आईपीओ शेयरों के लिए बोली लगा सकते हैं (उदाहरण: ₹100-₹110 प्रति शेयर)।</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3><a href="https://drive.google.com/file/d/1JBwmnCWbirv4hh1RF2pyLfvIxt_cTV1l/view?usp=sharing"><i class="fas fa-boxes"></i> <span class="english">Lot Size</span><span class="hindi">लॉट आकार</span></a></h3>
+                        <p class="english">Minimum number of shares an investor can apply for in an IPO.</p>
+                        <p class="hindi">आईपीओ में एक निवेशक जितने शेयरों के लिए आवेदन कर सकता है उसकी न्यूनतम संख्या।</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3><a href="https://drive.google.com/file/d/1ootrLXmxEzIxDVKEqXHVPJ-7QckjkqKx/view?usp=sharing"><i class="fas fa-chart-bar"></i> <span class="english">Listing Gains</span><span class="hindi">सूचीबद्धता लाभ</span></a></h3>
+                        <p class="english">Profit made when the stock lists at a price higher than the IPO price.</p>
+                        <p class="hindi">लाभ जब स्टॉक आईपीओ मूल्य से अधिक मूल्य पर सूचीबद्ध होता है।</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3><a href="https://drive.google.com/file/d/1-jHE7QA67dJqUjJpV8lzwyx6q7NXXlBx/view?usp=sharing"><i class="fas fa-user-tie"></i> <span class="english">Underwriter</span><span class="hindi">अंडरराइटर</span></a></h3>
+                        <p class="english">Investment bank that manages the IPO process and guarantees to buy unsold shares.</p>
+                        <p class="hindi">निवेश बैंक जो आईपीओ प्रक्रिया का प्रबंधन करता है और न बिकने वाले शेयरों को खरीदने की गारंटी देता है।</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3><a href="https://drive.google.com/file/d/1r9EeWPnNPsCCv0MnZhndEdI4pwju91pS/view?usp=sharing"><i class="fas fa-percentage"></i> <span class="english">Oversubscription</span><span class="hindi">अधिक सदस्यता</span></a></h3>
+                        <p class="english">When demand for IPO shares exceeds the number of shares available.</p>
+                        <p class="hindi">जब आईपीओ शेयरों की मांग उपलब्ध शेयरों की संख्या से अधिक हो जाती है।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="investing" class="learning-platform-module">
+            <div class="content-section">
+                <h2><i class="fas fa-hand-holding-usd"></i> <span class="english">How to Invest in IPOs</span><span class="hindi">आईपीओ में कैसे निवेश करें</span></h2>
+                
+                <div class="content-grid">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Demat Account" class="card-image">
+                        <h3><i class="fas fa-id-card"></i> <span class="english">Open a Demat Account</span><span class="hindi">डीमैट खाता खोलें</span></h3>
+                        <p class="english">You need a Demat account to hold shares electronically and a trading account to buy/sell shares.</p>
+                        <p class="hindi">शेयरों को इलेक्ट्रॉनिक रूप से रखने के लिए आपको एक डीमैट खाते और शेयरों को खरीदने/बेचने के लिए एक ट्रेडिंग खाते की आवश्यकता होती है।</p>
+                    </div>
+                    
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="IPO Research" class="card-image">
+                        <h3><i class="fas fa-search"></i> <span class="english">Research the Company</span><span class="hindi">कंपनी पर शोध करें</span></h3>
+                        <p class="english">Study the company's DRHP, business model, financials, management, and growth prospects before investing.</p>
+                        <p class="hindi">निवेश करने से पहले कंपनी के DRHP, व्यवसाय मॉडल, वित्तीय विवरण, प्रबंधन और विकास संभावनाओं का अध्ययन करें।</p>
+                    </div>
+                    
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="IPO Application" class="card-image">
+                        <h3><i class="fas fa-edit"></i> <span class="english">Apply Through ASBA</span><span class="hindi">ASBA के माध्यम से आवेदन करें</span></h3>
+                        <p class="english">Use ASBA (Applications Supported by Blocked Amount) facility through your bank or trading platform to apply for IPOs.</p>
+                        <p class="hindi">आईपीओ के लिए आवेदन करने के लिए अपने बैंक या ट्रेडिंग प्लेटफॉर्म के माध्यम से ASBA (ब्लॉक राशि द्वारा समर्थित आवेदन) सुविधा का उपयोग करें।</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-section">
+                <h2><i class="fas fa-lightbulb"></i> <span class="english">IPO Investment Strategies</span><span class="hindi">आईपीओ निवेश रणनीतियाँ</span></h2>
+                
+                <div class="content-grid">
+                    <div class="card">
+                        <h3><i class="fas fa-bullseye"></i> <span class="english">Long-term Investment</span><span class="hindi">दीर्घकालिक निवेश</span></h3>
+                        <p class="english">Invest in fundamentally strong companies with good growth prospects and hold for the long term.</p>
+                        <p class="hindi">मजबूत मौलिक विशेषताओं वाली और अच्छी विकास संभावनाओं वाली कंपनियों में दीर्घकाल के लिए निवेश करें।</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3><i class="fas fa-chart-line"></i> <span class="english">Listing Gains Strategy</span><span class="hindi">सूचीबद्धता लाभ रणनीति</span></h3>
+                        <p class="english">Apply for IPOs with the intention of selling on listing day to capture short-term gains.</p>
+                        <p class="hindi">अल्पकालिक लाभ प्राप्त करने के लिए सूचीबद्धता के दिन बेचने के इरादे से आईपीओ के लिए आवेदन करें।</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3><i class="fas fa-balance-scale"></i> <span class="english">Diversification</span><span class="hindi">विविधीकरण</span></h3>
+                        <p class="english">Spread your investments across multiple IPOs to reduce risk rather than putting all money in one IPO.</p>
+                        <p class="hindi">जोखिम कम करने के लिए अपने निवेश को कई आईपीओ में फैलाएं न कि सारा पैसा एक आईपीओ में लगाएं।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="casestudies" class="learning-platform-module">
+            <div class="content-section">
+                <h2><i class="fas fa-chart-bar"></i> <span class="english">Real-Time Case-Based Analysis</span><span class="hindi">रियल-टाइम केस-आधारित विश्लेषण</span></h2>
+                
+                <div class="case-study">
+                    <div class="case-header">
+                        <div class="case-title english">Case 1: PolicyBazaar IPO (Post-Listing Analysis)</div>
+                        <div class="case-title hindi">केस 1: पॉलिसीबाजार आईपीओ (पोस्ट-लिस्टिंग विश्लेषण)</div>
+                        <div class="case-status english">Live</div>
+                        <div class="case-status hindi">लाइव</div>
+                    </div>
+                    
+                    <div class="case-content">
+                        <p class="english">Analyze the Red Herring Prospectus (RHP) against its actual listing performance. Learn how market sentiment affected the final valuation.</p>
+                        <p class="hindi">वास्तविक सूचीबद्धता प्रदर्शन के विरुद्ध रेड हेरिंग प्रॉस्पेक्टस (आरएचपी) का विश्लेषण करें। जानें कि कैसे बाजार की भावना ने अंतिम मूल्यांकन को प्रभावित किया।</p>
+                        
+                        <div class="data-grid">
+                            <div class="data-card">
+                                <div class="english">IPO Price</div>
+                                <div class="hindi">आईपीओ मूल्य</div>
+                                <div class="data-value">₹980</div>
+                            </div>
+                            <div class="data-card">
+                                <div class="english">Listing Price</div>
+                                <div class="hindi">सूचीबद्धता मूल्य</div>
+                                <div class="data-value">₹1,150</div>
+                                <div class="data-change positive">+17.35%</div>
+                            </div>
+                            <div class="data-card">
+                                <div class="english">Current Price</div>
+                                <div class="hindi">वर्तमान मूल्य</div>
+                                <div class="data-value">₹1,080</div>
+                                <div class="data-change negative">-6.09%</div>
+                            </div>
+                            <div class="data-card">
+                                <div class="english">Market Cap</div>
+                                <div class="hindi">बाजार पूंजीकरण</div>
+                                <div class="data-value">₹49,200 Cr</div>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <canvas id="policybazaarChart"></canvas>
+                        </div>
+                        
+                        <div class="interactive-controls">
+                            <button class="control-btn active english" data-analysis="dcf">DCF Analysis</button>
+                            <button class="control-btn active hindi" data-analysis="dcf">डीसीएफ विश्लेषण</button>
+                            <button class="control-btn english" data-analysis="comps">Comparables</button>
+                            <button class="control-btn hindi" data-analysis="comps">तुलनात्मक</button>
+                            <button class="control-btn english" data-analysis="sentiment">Market Sentiment</button>
+                            <button class="control-btn hindi" data-analysis="sentiment">बाजार भावना</button>
+                        </div>
+                        
+                        <div class="assignment-box">
+                            <h4><i class="fas fa-tasks"></i> <span class="english">Assignment</span><span class="hindi">असाइनमेंट</span></h4>
+                            <p class="english">Predict the price movement based on Q3 results. Enter your prediction below:</p>
+                            <p class="hindi">Q3 परिणामों के आधार पर मूल्य आंदोलन की भविष्यवाणी करें। नीचे अपनी भविष्यवाणी दर्ज करें:</p>
+                            
+                            <div class="prediction-input">
+                                <input type="number" id="pricePrediction" placeholder="₹ Price">
+                                <button class="control-btn english" id="submitPrediction">Submit Prediction</button>
+                                <button class="control-btn hindi" id="submitPrediction">भविष्यवाणी सबमिट करें</button>
+                            </div>
+                            
+                            <div class="prediction-result" id="predictionResult"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="case-study">
+                    <div class="case-header">
+                        <div class="case-title english">Case 2: LIC IPO - Anchor Investor Analysis</div>
+                        <div class="case-title hindi">केस 2: एलआईसी आईपीओ - एंकर निवेशक विश्लेषण</div>
+                        <div class="case-status english">Upcoming</div>
+                        <div class="case-status hindi">आगामी</div>
+                    </div>
+                    
+                    <div class="case-content">
+                        <p class="english">Explore the mandatory data disclosures. Use real-time subscription figures to project oversubscription and potential grey market premium (GMP).</p>
+                        <p class="hindi">अनिवार्य डेटा प्रकटीकरण का अन्वेषण करें। ओवरसब्सक्रिप्शन और संभावित ग्रे मार्केट प्रीमियम (जीएमपी) का प्रक्षेपण करने के लिए रीयल-टाइम सब्सक्रिप्शन आंकड़ों का उपयोग करें।</p>
+                        
+                        <div class="tool-box">
+                            <h4><i class="fas fa-chart-pie"></i> <span class="english">Investor Category Analysis</span><span class="hindi">निवेशक श्रेणी विश्लेषण</span></h4>
+                            
+                            <div class="chart-container">
+                                <canvas id="investorChart"></canvas>
+                            </div>
+                            
+                            <div class="data-grid">
+                                <div class="data-card">
+                                    <div class="english">QIB</div>
+                                    <div class="hindi">क्यूआईबी</div>
+                                    <div class="data-value">2.8x</div>
+                                </div>
+                                <div class="data-card">
+                                    <div class="english">NII</div>
+                                    <div class="hindi">एनआईआई</div>
+                                    <div class="data-value">4.2x</div>
+                                </div>
+                                <div class="data-card">
+                                    <div class="english">Retail</div>
+                                    <div class="hindi">रिटेल</div>
+                                    <div class="data-value">1.9x</div>
+                                </div>
+                                <div class="data-card">
+                                    <div class="english">Total</div>
+                                    <div class="hindi">कुल</div>
+                                    <div class="data-value">2.9x</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="assignment-box">
+                            <h4><i class="fas fa-calculator"></i> <span class="english">Projection Tool</span><span class="hindi">प्रोजेक्शन टूल</span></h4>
+                            <p class="english">Adjust subscription multiples to see projected Grey Market Premium:</p>
+                            <p class="hindi">अनुमानित ग्रे मार्केट प्रीमियम देखने के लिए सब्सक्रिप्शन गुणकों को समायोजित करें:</p>
+                            
+                            <div class="interactive-controls">
+                                <div>
+                                    <label class="english">QIB Multiple:</label>
+                                    <label class="hindi">क्यूआईबी गुणक:</label>
+                                    <input type="range" id="qibSlider" min="1" max="10" step="0.1" value="2.8">
+                                    <span id="qibValue">2.8x</span>
+                                </div>
+                                <div>
+                                    <label class="english">Retail Multiple:</label>
+                                    <label class="hindi">रिटेल गुणक:</label>
+                                    <input type="range" id="retailSlider" min="1" max="5" step="0.1" value="1.9">
+                                    <span id="retailValue">1.9x</span>
+                                </div>
+                            </div>
+                            
+                            <div class="data-card" style="max-width: 300px; margin-top: 1rem;">
+                                <div class="english">Projected GMP</div>
+                                <div class="hindi">अनुमानित जीएमपी</div>
+                                <div class="data-value" id="projectedGMP">+₹42</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-section">
+                <h2><i class="fas fa-chart-line"></i> <span class="english">Live Market Trends (Simulated)</span><span class="hindi">लाइव मार्केट ट्रेंड्स (सिम्युलेटेड)</span></h2>
+                <p class="english">Data is crucial for case analysis. See how the broader market is performing right now.</p>
+                <p class="hindi">केस विश्लेषण के लिए डेटा महत्वपूर्ण है। देखें कि व्यापक बाजार अभी कैसा प्रदर्शन कर रहा है।</p>
+                
+                <div class="market-data">
+                    <div class="market-card">
+                        <h3 class="english">NIFTY 50</h3>
+                        <h3 class="hindi">निफ्टी 50</h3>
+                        <div class="market-value">18,250.75</div>
+                        <div class="data-change positive">+0.45%</div>
+                    </div>
+                    <div class="market-card">
+                        <h3 class="english">SENSEX</h3>
+                        <h3 class="hindi">सेंसेक्स</h3>
+                        <div class="market-value">61,102.30</div>
+                        <div class="data-change positive">+0.38%</div>
+                    </div>
+                    <div class="market-card">
+                        <h3 class="english">IPO Index</h3>
+                        <h3 class="hindi">आईपीओ इंडेक्स</h3>
+                        <div class="market-value">5,109.12</div>
+                        <div class="data-change negative">-0.15%</div>
+                    </div>
+                    <div class="market-card">
+                        <h3 class="english">Grey Market Premium (Avg)</h3>
+                        <h3 class="hindi">ग्रे मार्केट प्रीमियम (औसत)</h3>
+                        <div class="market-value">+₹45.00</div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="english">Top Sector Gainers</h4>
+                    <h4 class="hindi">शीर्ष सेक्टर गेनर्स</h4>
+                    <div class="sector-list">
+                        <div class="sector-tag positive">BFSI</div>
+                        <div class="sector-tag positive">Energy</div>
+                        <div class="sector-tag positive">Healthcare</div>
+                        <div class="sector-tag negative">Technology</div>
+                        <div class="sector-tag negative">Real Estate</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="videos" class="learning-platform-module">
+            <div class="content-section">
+                <h2><i class="fas fa-play-circle"></i> <span class="english">IPO Educational Videos</span><span class="hindi">आईपीओ शैक्षिक वीडियो</span></h2>
+                
+                <div class="video-container">
+                    <div class="video-card">
+                        <img src="https://i.ytimg.com/vi/l4HMCr5roAM/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLC46ehCMZFPLHSxcMEwIC5m_9uMbA" alt="IPO Basics Video" class="video-thumbnail">
+                        <div class="video-info">
+                            <h3 class="english">What is an IPO? | CNBC Explains</h3>
+                            <h3 class="hindi">आईपीओ क्या है? | सीएनबीसी समझाता है</h3>
+                            <p class="english">Learn the basics of Initial Public Offerings and why companies go public.</p>
+                            <p class="hindi">प्रारंभिक सार्वजनिक निर्गम की मूल बातें जानें और कंपनियां सार्वजनिक क्यों होती हैं।</p>
+                            <a href="https://youtu.be/l4HMCr5roAM" target="_blank" class="watch-btn">
+                                <i class="fas fa-play"></i> <span class="english">Watch Video</span><span class="hindi">वीडियो देखें</span>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card">
+                        <img src="https://i.ytimg.com/vi/IMJVp3tIX9c/maxresdefault.jpg" alt="IPO Process Video" class="video-thumbnail">
+                        <div class="video-info">
+                            <h3 class="english">The IPO Process Explained</h3>
+                            <h3 class="hindi">आईपीओ प्रक्रिया समझाई गई</h3>
+                            <p class="english">A detailed explanation of the step-by-step process of an Initial Public Offering.</p>
+                            <p class="hindi">प्रारंभिक सार्वजनिक निर्गम की चरण-दर-चरण प्रक्रिया का विस्तृत विवरण।</p>
+                            <a href="https://youtu.be/IMJVp3tIX9c" target="_blank" class="watch-btn">
+                                <i class="fas fa-play"></i> <span class="english">Watch Video</span><span class="hindi">वीडियो देखें</span>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card">
+                        <img src="https://i.ytimg.com/vi/gWrR5qPEmWE/hqdefault.jpg" alt="IPO Investing Video" class="video-thumbnail">
+                        <div class="video-info">
+                            <h3 class="english">How to Invest in IPOs in India</h3>
+                            <h3 class="hindi">भारत में आईपीओ में कैसे निवेश करें</h3>
+                            <p class="english">A practical guide for Indian investors on how to apply for and invest in IPOs.</p>
+                            <p class="hindi">भारतीय निवेशकों के लिए आईपीओ में आवेदन करने और निवेश करने का एक व्यावहारिक मार्गदर्शक।</p>
+                            <a href="https://youtu.be/gWrR5qPEmWE" target="_blank" class="watch-btn">
+                                <i class="fas fa-play"></i> <span class="english">Watch Video</span><span class="hindi">वीडियो देखें</span>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card">
+                        <img src="https://i.ytimg.com/vi/tbc8zLcbW5Q/maxresdefault.jpg" alt="IPO Analysis Video" class="video-thumbnail">
+                        <div class="video-info">
+                            <h3 class="english">How to Analyze an IPO</h3>
+                            <h3 class="hindi">आईपीओ का विश्लेषण कैसे करें</h3>
+                            <p class="english">Learn what factors to consider when evaluating a company's IPO for investment.</p>
+                            <p class="hindi">जानें कि निवेश के लिए किसी कंपनी के आईपीओ का मूल्यांकन करते समय किन कारकों पर विचार करना चाहिए।</p>
+                            <a href="https://youtu.be/tbc8zLcbW5Q" target="_blank" class="watch-btn">
+                                <i class="fas fa-play"></i> <span class="english">Watch Video</span><span class="hindi">वीडियो देखें</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="quiz" class="learning-platform-module">
+            <div class="content-section">
+                <h2><i class="fas fa-question-circle"></i> <span class="english">Test Your IPO Knowledge</span><span class="hindi">अपना आईपीओ ज्ञान परखें</span></h2>
+                
+                <div class="quiz-container">
+                    <div class="quiz-question">
+                        <p class="english">1. What does IPO stand for?</p>
+                        <p class="hindi">1. आईपीओ का पूरा नाम क्या है?</p>
+                        
+                        <ul class="quiz-options">
+                            <li data-correct="false">
+                                <span class="option-marker">A</span>
+                                <span class="english">International Public Organization</span>
+                                <span class="hindi">अंतर्राष्ट्रीय सार्वजनिक संगठन</span>
+                            </li>
+                            
+                            <li data-correct="true">
+                                <span class="option-marker">B</span>
+                                <span class="english">Initial Public Offering</span>
+                                <span class="hindi">प्रारंभिक सार्वजनिक निर्गम</span>
+                            </li>
+                            
+                            <li data-correct="false">
+                                <span class="option-marker">C</span>
+                                <span class="english">Investment Portfolio Option</span>
+                                <span class="hindi">निवेश पोर्टफोलियो विकल्प</span>
+                            </li>
+                            
+                            <li data-correct="false">
+                                <span class="option-marker">D</span>
+                                <span class="english">Indian Public Operation</span>
+                                <span class="hindi">भारतीय सार्वजनिक संचालन</span>
+                            </li>
+                        </ul>
+                        
+                        <div class="quiz-result"></div>
+                    </div>
+                    
+                    <div class="quiz-question">
+                        <p class="english">2. Which regulatory body approves IPOs in India?</p>
+                        <p class="hindi">2. भारत में आईपीओ को कौन सा नियामक निकाय मंजूरी देता है?</p>
+                        
+                        <ul class="quiz-options">
+                            <li data-correct="false">
+                                <span class="option-marker">A</span>
+                                <span class="english">RBI</span>
+                                <span class="hindi">आरबीआई</span>
+                            </li>
+                            
+                            <li data-correct="false">
+                                <span class="option-marker">B</span>
+                                <span class="english">IRDAI</span>
+                                <span class="hindi">आईआरडीएआई</span>
+                            </li>
+                            
+                            <li data-correct="true">
+                                <span class="option-marker">C</span>
+                                <span class="english">SEBI</span>
+                                <span class="hindi">सेबी</span>
+                            </li>
+                            
+                            <li data-correct="false">
+                                <span class="option-marker">D</span>
+                                <span class="english">MCA</span>
+                                <span class="hindi">एमसीए</span>
+                            </li>
+                        </ul>
+                        
+                        <div class="quiz-result"></div>
+                    </div>
+                    
+                    <div class="quiz-question">
+                        <p class="english">3. What is the document called that contains company details filed with SEBI before an IPO?</p>
+                        <p class="hindi">3. आईपीओ से पहले सेबी के साथ दायर कंपनी के विवरण वाले दस्तावेज को क्या कहा जाता है?</p>
+                        
+                        <ul class="quiz-options">
+                            <li data-correct="false">
+                                <span class="option-marker">A</span>
+                                <span class="english">Annual Report</span>
+                                <span class="hindi">वार्षिक रिपोर्ट</span>
+                            </li>
+                            
+                            <li data-correct="false">
+                                <span class="option-marker">B</span>
+                                <span class="english">Balance Sheet</span>
+                                <span class="hindi">बैलेंस शीट</span>
+                            </li>
+                            
+                            <li data-correct="true">
+                                <span class="option-marker">C</span>
+                                <span class="english">Draft Red Herring Prospectus (DRHP)</span>
+                                <span class="hindi">मसौदा लाल हेरिंग प्रॉस्पेक्टस (DRHP)</span>
+                            </li>
+                            
+                            <li data-correct="false">
+                                <span class="option-marker">D</span>
+                                <span class="english">Income Statement</span>
+                                <span class="hindi">आय विवरण</span>
+                            </li>
+                        </ul>
+                        
+                        <div class="quiz-result"></div>
+                    </div>
+                    
+                    <div class="quiz-question">
+                        <p class="english">4. What does ASBA stand for in the context of IPO applications?</p>
+                        <p class="hindi">4. आईपीओ आवेदन के संदर्भ में ASBA का पूरा नाम क्या है?</p>
+                        
+                        <ul class="quiz-options">
+                            <li data-correct="false">
+                                <span class="option-marker">A</span>
+                                <span class="english">Automated Stock Bidding Application</span>
+                                <span class="hindi">स्वचालित स्टॉक बोली आवेदन</span>
+                            </li>
+                            
+                            <li data-correct="true">
+                                <span class="option-marker">B</span>
+                                <span class="english">Applications Supported by Blocked Amount</span>
+                                <span class="hindi">ब्लॉक राशि द्वारा समर्थित आवेदन</span>
+                            </li>
+                            
+                            <li data-correct="false">
+                                <span class="option-marker">C</span>
+                                <span class="english">Authorized Stock Broking Account</span>
+                                <span class="hindi">अधिकृत स्टॉक ब्रोकिंग खाता</span>
+                            </li>
+                            
+                            <li data-correct="false">
+                                <span class="option-marker">D</span>
+                                <span class="english">Automated Share Buying Arrangement</span>
+                                <span class="hindi">स्वचालित शेयर खरीद व्यवस्था</span>
+                            </li>
+                        </ul>
+                        
+                        <div class="quiz-result"></div>
+                    </div>
+                    
+                    <div class="quiz-question">
+                        <p class="english">5. What is the minimum investment amount typically required for retail investors in an IPO?</p>
+                        <p class="hindi">5. आईपीओ में रिटेल निवेशकों के लिए आमतौर पर न्यूनतम निवेश राशि कितनी होती है?</p>
+                        
+                        <ul class="quiz-options">
+                            <li data-correct="false">
+                                <span class="option-marker">A</span>
+                                <span class="english">₹1,000</span>
+                                <span class="hindi">₹1,000</span>
+                            </li>
+                            
+                            <li data-correct="false">
+                                <span class="option-marker">B</span>
+                                <span class="english">₹5,000</span>
+                                <span class="hindi">₹5,000</span>
+                            </li>
+                            
+                            <li data-correct="true">
+                                <span class="option-marker">C</span>
+                                <span class="english">₹10,000 - ₹15,000</span>
+                                <span class="hindi">₹10,000 - ₹15,000</span>
+                            </li>
+                            
+                            <li data-correct="false">
+                                <span class="option-marker">D</span>
+                                <span class="english">₹1,00,000</span>
+                                <span class="hindi">₹1,00,000</span>
+                            </li>
+                        </ul>
+                        
+                        <div class="quiz-result"></div>
+                    </div>
+                    
+                    <div class="quiz-buttons">
+                        <button class="quiz-button" id="checkAnswers">
+                            <i class="fas fa-check-circle"></i>
+                            <span class="english">Check Answers</span>
+                            <span class="hindi">उत्तर जांचें</span>
+                        </button>
+                        <button class="quiz-button reset" id="resetQuiz">
+                            <i class="fas fa-redo"></i>
+                            <span class="english">Reset Quiz</span>
+                            <span class="hindi">क्विज रीसेट करें</span>
+                        </button>
+                    </div>
+                    
+                    <div class="score-display" id="scoreDisplay">
+                        <h3 class="english">Your Quiz Score</h3>
+                        <h3 class="hindi">आपका क्विज स्कोर</h3>
+                        <div class="score-value" id="scoreValue">0/5</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <p id="scoreMessage" class="english">Keep learning to improve your IPO knowledge!</p>
+                        <p id="scoreMessageHindi" class="hindi">अपने आईपीओ ज्ञान को बेहतर बनाने के लिए सीखते रहें!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="learning-platform-footer">
+        <p class="english">TathyaUniverse Learning Platform - For Educational Purposes Only</p>
+        <p class="hindi">तथ्ययूनिवर्स लर्निंग प्लेटफॉर्म - केवल शैक्षिक उद्देश्यों के लिए</p>
+    </footer>
+  </div>
+
+  <script>
+    /***** CONFIG *****/
+    const DEMO_USER = 'admin';
+    const DEMO_PASS = '12345';
+    
+    // Mock IPO data (used in both files, consolidated here)
+    const ipoData = [
+      {
+        id: 1,
+        name: "Paytm Payments Bank",
+        price_band: "₹2,150-₹2,150",
+        open_date: "Nov 8, 2023",
+        close_date: "Nov 10, 2023",
+        status: "upcoming",
+        lot_size: "12 shares",
+        total_issue: "₹1,600 Cr"
+      },
+      {
+        id: 2,
+        name: "Zomato Limited",
+        price_band: "₹72-₹76",
+        open_date: "Jul 14, 2023",
+        close_date: "Jul 16, 2023",
+        status: "closed",
+        lot_size: "195 shares",
+        total_issue: "₹9,375 Cr"
+      },
+      {
+        id: 3,
+        name: "PolicyBazaar",
+        price_band: "₹940-₹980",
+        open_date: "Nov 1, 2023",
+        close_date: "Nov 3, 2023",
+        status: "live",
+        lot_size: "15 shares",
+        total_issue: "₹5,700 Cr"
+      },
+      {
+        id: 4,
+        name: "Nykaa Fashions",
+        price_band: "₹1,085-₹1,125",
+        open_date: "Oct 28, 2023",
+        close_date: "Nov 1, 2023",
+        status: "closed",
+        lot_size: "13 shares",
+        total_issue: "₹5,350 Cr"
+      },
+      {
+        id: 5,
+        name: "LIC Insurance",
+        price_band: "₹902-₹949",
+        open_date: "Dec 5, 2023",
+        close_date: "Dec 9, 2023",
+        status: "upcoming",
+        lot_size: "15 shares",
+        total_issue: "₹21,000 Cr"
+      },
+      {
+        id: 6,
+        name: "Delhivery Logistics",
+        price_band: "₹462-₹487",
+        open_date: "Sep 10, 2023",
+        close_date: "Sep 13, 2023",
+        status: "closed",
+        lot_size: "30 shares",
+        total_issue: "₹7,460 Cr"
+      }
+    ];
+
+    /***** ELEMENTS *****/
+    const loginPage = document.getElementById('login-page');
+    const mainContent = document.getElementById('main-content');
+    const loginBtn = document.getElementById('loginBtn');
+    const loginUsername = document.getElementById('login-username');
+    const loginPassword = document.getElementById('login-password');
+    const welcomeText = document.getElementById('welcomeText');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const themeToggle = document.getElementById('themeToggle');
+    const langToggle = document.getElementById('langToggle');
+    const body = document.body;
+    
+    // Learning Platform elements
+    const learningPlatform = document.getElementById("learningPlatform");
+    const openLearningPlatformBtn = document.getElementById("openLearningPlatform");
+    const closeLearningPlatformBtn = document.getElementById("closeLearningPlatform");
+
+    /***** LANGUAGE SUPPORT *****/
+    let currentLang = localStorage.getItem('tu_lang') || 'en';
+
+    function updateLanguage(lang) {
+      currentLang = lang;
+      
+      document.querySelectorAll('[data-en]').forEach(el => {
+        const text = el.getAttribute(`data-${lang}`);
+        if (text !== null) el.textContent = text;
+      });
+
+      // Update placeholders for login inputs
+      const userPlaceholder = loginUsername.getAttribute(`data-placeholder-${lang}`);
+      const passPlaceholder = loginPassword.getAttribute(`data-placeholder-${lang}`);
+      if (userPlaceholder) loginUsername.placeholder = userPlaceholder;
+      if (passPlaceholder) loginPassword.placeholder = passPlaceholder;
+
+      // Update login button text from data attributes
+      const loginBtnAttr = document.getElementById('loginBtn');
+      if (loginBtnAttr) {
+        const btnText = loginBtnAttr.getAttribute(`data-${lang}`);
+        if (btnText) loginBtnAttr.textContent = btnText;
+      }
+
+      localStorage.setItem('tu_lang', lang);
+      
+      // Update lang icon color
+      const langIcon = langToggle.querySelector('i');
+      if (langIcon) {
+          langIcon.style.color = (currentLang === 'hi') ? '#90e0ef' : '';
+      }
+    }
+
+    // lang toggle
+    if (langToggle) {
+      langToggle.addEventListener('click', () => {
+        updateLanguage(currentLang === 'en' ? 'hi' : 'en');
+      });
+    }
+
+
+    /***** THEME (DARK MODE) *****/
+    function applyTheme(isDark) {
+      if (isDark) {
+          body.classList.add('dark-mode');
+          themeToggle.querySelector('i').classList.remove('fa-moon');
+          themeToggle.querySelector('i').classList.add('fa-sun');
+      } else {
+          body.classList.remove('dark-mode');
+          themeToggle.querySelector('i').classList.remove('fa-sun');
+          themeToggle.querySelector('i').classList.add('fa-moon');
+      }
+      localStorage.setItem('tu_theme', isDark ? 'dark' : 'light');
+    }
+    
+    themeToggle.addEventListener('click', () => {
+      const isDark = !body.classList.contains('dark-mode');
+      applyTheme(isDark);
+    });
+
+    /***** LOGIN / LOGOUT FLOW *****/
+    function showLogin() {
+      loginPage.style.display = 'flex';
+      mainContent.style.display = 'none';
+      document.documentElement.scrollTop = 0;
+    }
+
+    function showMain(username) {
+      loginPage.style.display = 'none';
+      mainContent.style.display = 'block';
+      welcomeText.textContent = `Welcome, ${username} 👋`;
+      renderIPOCards(); // Render IPOs upon successful login
+    }
+
+    // Login click
+    loginBtn.addEventListener('click', () => {
+      const u = loginUsername.value.trim();
+      const p = loginPassword.value.trim();
+
+      if (!u || !p) {
+        alert(currentLang === 'hi' ? 'कृपया सभी फ़ील्ड भरें!' : 'Please fill in all fields!');
+        return;
+      }
+
+      if (u === DEMO_USER && p === DEMO_PASS) {
+        localStorage.setItem('tu_user', u);
+        showMain(u);
+        alert(currentLang === 'hi' ? 'लॉगिन सफल!' : 'Login successful!');
+        // clear password input for security
+        loginPassword.value = '';
+      } else {
+        alert(currentLang === 'hi' ? 'अमान्य उपयोगकर्ता नाम या पासवर्ड!' : 'Invalid username or password!');
+      }
+    });
+
+    // Logout
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', () => {
+            localStorage.removeItem('tu_user');
+            showLogin();
+        });
+    }
+    
+    /***** IPO DATA & RENDERING *****/
+    function renderIPOCards() {
+      const list = document.querySelector('.ipo-list');
+      list.innerHTML = '';
+      ipoData.forEach(ipo => {
+        const card = document.createElement('div');
+        card.className = 'ipo-card';
+        
+        const statusClass = ipo.status === 'upcoming' ? 'status-upcoming' : ipo.status === 'live' ? 'status-live' : 'status-closed';
+        
+        // Use data attributes for localization
+        const priceBandEn = `Price Band: ${ipo.price_band}`;
+        const priceBandHi = `मूल्य बैंड: ${ipo.price_band}`;
+        const openDateEn = `Open Date: ${ipo.open_date}`;
+        const openDateHi = `खुलने की तिथि: ${ipo.open_date}`;
+        const closeDateEn = `Close Date: ${ipo.close_date}`;
+        const closeDateHi = `बंद होने की तिथि: ${ipo.close_date}`;
+        const lotSizeEn = `Lot Size: ${ipo.lot_size}`;
+        const lotSizeHi = `लॉट आकार: ${ipo.lot_size}`;
+
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3>${ipo.name}</h3>
+            <span class="${statusClass} status">${ipo.status.charAt(0).toUpperCase() + ipo.status.slice(1)}</span>
+          </div>
+          <p data-en="${priceBandEn}" data-hi="${priceBandHi}">${priceBandEn}</p>
+          <p data-en="${openDateEn}" data-hi="${openDateHi}">${openDateEn}</p>
+          <p data-en="${closeDateEn}" data-hi="${closeDateHi}">${closeDateEn}</p>
+          <p data-en="${lotSizeEn}" data-hi="${lotSizeHi}">${lotSizeEn}</p>
+          <a href="/ipo/${ipo.id}" 
+             data-en="View Details" 
+             data-hi="विवरण देखें">
+             View Details
+          </a>
+        `;
+        list.appendChild(card);
+      });
+
+      // re-apply language after rendering
+      updateLanguage(currentLang);
+    }
+    
+    /***** TABS (Market Analysis) *****/
+    document.addEventListener('click', (e) => {
+      if (e.target.matches('.tab-btn')) {
+        const tab = e.target;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        tab.classList.add('active');
+        const target = document.getElementById(tab.dataset.tab);
+        if (target) target.classList.add('active');
+      }
+    });
+    
+    // --- Learning Platform Logic ---
+    if (openLearningPlatformBtn && closeLearningPlatformBtn && learningPlatform) {
+        // When the user clicks the Learn link, open the platform 
+        openLearningPlatformBtn.onclick = function(e) {
+            e.preventDefault(); 
+            learningPlatform.style.display = "block";
+            document.body.style.overflow = "hidden"; // Prevent background scrolling
+            initLearningPlatform();
+        }
+
+        // When the user clicks on close button, close the platform
+        closeLearningPlatformBtn.onclick = function() {
+            learningPlatform.style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+    }
+    // --- End Learning Platform Logic ---
+
+    /***** LEARNING PLATFORM FUNCTIONALITY *****/
+    function initLearningPlatform() {
+        const languageToggle = document.getElementById('languageToggle');
+        let isHindi = false;
+        
+        languageToggle.addEventListener('click', function() {
+            isHindi = !isHindi;
+            
+            const englishElements = document.querySelectorAll('.english');
+            const hindiElements = document.querySelectorAll('.hindi');
+            
+            if (isHindi) {
+                englishElements.forEach(el => el.style.display = 'none');
+                hindiElements.forEach(el => el.style.display = 'block');
+                languageToggle.innerHTML = '<i class="fas fa-language"></i> <span class="english">English / अंग्रेज़ी</span><span class="hindi">English / अंग्रेज़ी</span>';
+            } else {
+                englishElements.forEach(el => el.style.display = 'block');
+                hindiElements.forEach(el => el.style.display = 'none');
+                languageToggle.innerHTML = '<i class="fas fa-language"></i> <span class="english">हिंदी / Hindi</span><span class="hindi">हिंदी / Hindi</span>';
+            }
+            
+            updateCharts();
+        });
+        
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const modules = document.querySelectorAll('.learning-platform-module');
+        
+        navButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const targetModule = this.getAttribute('data-module');
+                
+                navButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                modules.forEach(module => {
+                    module.classList.remove('active');
+                    if (module.id === targetModule) {
+                        module.classList.add('active');
+                    }
+                });
+                
+                if (targetModule === 'casestudies') {
+                    setTimeout(updateCharts, 100);
+                }
+            });
+        });
+        
+        const analysisButtons = document.querySelectorAll('.control-btn[data-analysis]');
+        analysisButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                analysisButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        const submitPrediction = document.getElementById('submitPrediction');
+        const predictionResult = document.getElementById('predictionResult');
+        
+        submitPrediction.addEventListener('click', function() {
+            const prediction = parseFloat(document.getElementById('pricePrediction').value);
+            if (isNaN(prediction)) {
+                predictionResult.textContent = isHindi ? 
+                    'कृपया एक वैध मूल्य दर्ज करें।' : 
+                    'Please enter a valid price.';
+                predictionResult.className = 'prediction-result incorrect';
+                predictionResult.style.display = 'block';
+                return;
+            }
+            
+            const actualMovement = -6.09;
+            const userMovement = ((prediction - 1150) / 1150) * 100;
+            const difference = Math.abs(userMovement - actualMovement);
+            
+            if (difference < 5) {
+                predictionResult.textContent = isHindi ? 
+                    'उत्कृष्ट भविष्यवाणी! आपका विश्लेषण सटीक था।' : 
+                    'Excellent prediction! Your analysis was accurate.';
+                predictionResult.className = 'prediction-result correct';
+            } else if (difference < 15) {
+                predictionResult.textContent = isHindi ? 
+                    'अच्छी भविष्यवाणी! आप दिशा में सही थे।' : 
+                    'Good prediction! You were correct in direction.';
+                predictionResult.className = 'prediction-result correct';
+            } else {
+                predictionResult.textContent = isHindi ? 
+                    'भविष्यवाणी सही नहीं थी। कृपया डेटा की फिर से समीक्षा करें।' : 
+                    'Prediction was not accurate. Please review the data again.';
+                predictionResult.className = 'prediction-result incorrect';
+            }
+            
+            predictionResult.style.display = 'block';
+        });
+        
+        const qibSlider = document.getElementById('qibSlider');
+        const retailSlider = document.getElementById('retailSlider');
+        const qibValue = document.getElementById('qibValue');
+        const retailValue = document.getElementById('retailValue');
+        const projectedGMP = document.getElementById('projectedGMP');
+        
+        function updateGMP() {
+            const qibMultiplier = parseFloat(qibSlider.value);
+            const retailMultiplier = parseFloat(retailSlider.value);
+            
+            qibValue.textContent = qibMultiplier.toFixed(1) + 'x';
+            retailValue.textContent = retailMultiplier.toFixed(1) + 'x';
+            
+            const baseGMP = 30;
+            const gmp = baseGMP + (qibMultiplier - 1) * 10 + (retailMultiplier - 1) * 5;
+            
+            projectedGMP.textContent = '+₹' + Math.round(gmp);
+        }
+        
+        qibSlider.addEventListener('input', updateGMP);
+        retailSlider.addEventListener('input', updateGMP);
+        
+        const quizOptions = document.querySelectorAll('.quiz-options li');
+        const checkAnswersButton = document.getElementById('checkAnswers');
+        const resetQuizButton = document.getElementById('resetQuiz');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const scoreValue = document.getElementById('scoreValue');
+        const progressFill = document.getElementById('progressFill');
+        const scoreMessage = document.getElementById('scoreMessage');
+        const scoreMessageHindi = document.getElementById('scoreMessageHindi');
+        
+        quizOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                const question = this.closest('.quiz-question');
+                const siblings = Array.from(question.querySelectorAll('.quiz-options li'));
+                siblings.forEach(sibling => {
+                    sibling.classList.remove('selected');
+                });
+                
+                this.classList.add('selected');
+            });
+        });
+        
+        checkAnswersButton.addEventListener('click', function() {
+            const questions = document.querySelectorAll('.quiz-question');
+            let correctAnswers = 0;
+            let totalQuestions = questions.length;
+            
+            questions.forEach(question => {
+                const selectedOption = question.querySelector('.quiz-options li.selected');
+                const resultDiv = question.querySelector('.quiz-result');
+                
+                if (selectedOption) {
+                    const isCorrect = selectedOption.getAttribute('data-correct') === 'true';
+                    
+                    selectedOption.classList.remove('correct', 'incorrect');
+                    
+                    if (isCorrect) {
+                        selectedOption.classList.add('correct');
+                        resultDiv.textContent = isHindi ? 'सही उत्तर!' : 'Correct Answer!';
+                        resultDiv.className = 'quiz-result correct';
+                        resultDiv.style.display = 'block';
+                        correctAnswers++;
+                    } else {
+                        selectedOption.classList.add('incorrect');
+                        resultDiv.textContent = isHindi ? 'गलत उत्तर। सही विकल्प चुनें।' : 'Incorrect Answer. Please select the correct option.';
+                        resultDiv.className = 'quiz-result incorrect';
+                        resultDiv.style.display = 'block';
+                        
+                        const correctOption = question.querySelector('.quiz-options li[data-correct="true"]');
+                        correctOption.classList.add('correct');
+                    }
+                } else {
+                    const resultDiv = question.querySelector('.quiz-result');
+                    resultDiv.textContent = isHindi ? 'कृपया एक विकल्प चुनें।' : 'Please select an option.';
+                    resultDiv.className = 'quiz-result incorrect';
+                    resultDiv.style.display = 'block';
+                }
+            });
+            
+            const scorePercentage = (correctAnswers / totalQuestions) * 100;
+            scoreValue.textContent = `${correctAnswers}/${totalQuestions}`;
+            progressFill.style.width = `${scorePercentage}%`;
+            
+            if (scorePercentage >= 80) {
+                scoreMessage.textContent = 'Excellent! You have a strong understanding of IPOs.';
+                scoreMessageHindi.textContent = 'उत्कृष्ट! आपको आईपीओ की मजबूत समझ है।';
+            } else if (scorePercentage >= 60) {
+                scoreMessage.textContent = 'Good job! You have a decent understanding of IPOs.';
+                scoreMessageHindi.textContent = 'अच्छा काम! आपको आईपीओ की अच्छी समझ है।';
+            } else {
+                scoreMessage.textContent = 'Keep learning! Review the materials to improve your knowledge.';
+                scoreMessageHindi.textContent = 'सीखते रहें! अपने ज्ञान को बेहतर बनाने के लिए सामग्री की समीक्षा करें।';
+            }
+            
+            scoreDisplay.style.display = 'block';
+        });
+        
+        resetQuizButton.addEventListener('click', function() {
+            const questions = document.querySelectorAll('.quiz-question');
+            
+            questions.forEach(question => {
+                const options = question.querySelectorAll('.quiz-options li');
+                const resultDiv = question.querySelector('.quiz-result');
+                
+                options.forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                resultDiv.style.display = 'none';
+            });
+            
+            scoreDisplay.style.display = 'none';
+        });
+        
+        function updateCharts() {
+            const policybazaarCtx = document.getElementById('policybazaarChart').getContext('2d');
+            const policybazaarChart = new Chart(policybazaarCtx, {
+                type: 'line',
+                data: {
+                    labels: isHindi ? 
+                        ['सप्ताह 1', 'सप्ताह 2', 'सप्ताह 3', 'सप्ताह 4', 'सप्ताह 5', 'सप्ताह 6'] :
+                        ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6'],
+                    datasets: [{
+                        label: isHindi ? 'शेयर मूल्य (₹)' : 'Share Price (₹)',
+                        data: [1150, 1220, 1180, 1120, 1080, 1100],
+                        borderColor: '#3498db',
+                        backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: isHindi ? 'पॉलिसीबाजार शेयर मूल्य प्रदर्शन' : 'PolicyBazaar Share Price Performance'
+                        }
+                    }
+                }
+            });
+            
+            const investorCtx = document.getElementById('investorChart').getContext('2d');
+            const investorChart = new Chart(investorCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: isHindi ? 
+                        ['क्यूआईबी', 'एनआईआई', 'रिटेल'] :
+                        ['QIB', 'NII', 'Retail'],
+                    datasets: [{
+                        data: [45, 35, 20],
+                        backgroundColor: [
+                            '#3498db',
+                            '#2ecc71',
+                            '#e74c3c'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: isHindi ? 'निवेशक श्रेणी वितरण' : 'Investor Category Distribution'
+                        }
+                    }
+                }
+            });
+        }
+        
+        updateCharts();
+        updateGMP();
+    }
+
+    /***** INITIALIZATION on page load *****/
+    window.addEventListener('DOMContentLoaded', () => {
+      // 1. Initialize language
+      updateLanguage(currentLang);
+
+      // 2. Initialize theme
+      applyTheme(localStorage.getItem('tu_theme') === 'dark');
+
+      // 3. Check login status
+      const storedUser = localStorage.getItem('tu_user');
+      if (storedUser) {
+        showMain(storedUser);
+      } else {
+        showLogin();
+      }
+    });
+  </script>
+</body>
+</html>
